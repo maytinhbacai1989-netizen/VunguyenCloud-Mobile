@@ -1,0 +1,82 @@
+name: Build VunguyenCloud iOS (.ipa) & Android (.apk)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    name: Build VunguyenCloud.ipa (iOS Native)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build Unsigned Release App
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project VunguyenCloud.xcodeproj \
+            -scheme VunguyenCloud \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package VunguyenCloud.ipa
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/VunguyenCloud.app Payload/
+          zip -qry VunguyenCloud.ipa Payload
+          ls -lh VunguyenCloud.ipa
+
+      - name: Upload VunguyenCloud.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VunguyenCloud-iOS-IPA
+          path: ios/VunguyenCloud.ipa
+          retention-days: 30
+
+  build-android-apk:
+    name: Build VunguyenCloud.apk (Android Native)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+
+      - name: Build Release APK
+        working-directory: android
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk VunguyenCloud.apk
+          ls -lh VunguyenCloud.apk
+
+      - name: Upload VunguyenCloud.apk Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VunguyenCloud-Android-APK
+          path: android/VunguyenCloud.apk
+          retention-days: 30

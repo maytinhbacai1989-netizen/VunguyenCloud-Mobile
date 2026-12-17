@@ -1,0 +1,49 @@
+name: VunguyenCloud
+options:
+  bundleIdPrefix: vn.vustudio
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "4.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    PRODUCT_NAME: VunguyenCloud
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+targets:
+  VunguyenCloud:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: VunguyenCloud
+        CFBundleShortVersionString: "4.2.0"
+        CFBundleVersion: "1"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: ""
+        UIBackgroundModes:
+          - audio
+        NSPhotoLibraryUsageDescription: "VunguyenCloud cần quyền truy cập Kho Ảnh để tự động sao lưu ảnh & video gốc lên máy chủ NAS của bạn."
+        NSPhotoLibraryAddUsageDescription: "VunguyenCloud cần quyền lưu ảnh & video bạn tải về từ NAS vào Kho Ảnh iPhone."
+        NSFaceIDUsageDescription: "Mở khóa an toàn ứng dụng VunguyenCloud bằng Face ID."
+        NSLocalNetworkUsageDescription: "Kết nối trực tiếp máy chủ VunguyenCloud trong mạng LAN nội bộ với tốc độ Gigabit."
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        UIApplicationSupportsIndirectInputEvents: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.vustudio.vunguyencloud
+        GENERATE_INFOPLIST_FILE: NO
